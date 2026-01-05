@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status Lamaran - VolunSeek</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { background-color: #f8f9fa; font-family: 'Inter', sans-serif; }
+
+        .header-bg {
+            background: linear-gradient(135deg, #4c0bce 0%, #2a0575 100%);
+            padding: 60px 0 100px 0; color: white; text-align: center;
+            border-bottom-left-radius: 40px; border-bottom-right-radius: 40px;
+        }
+
+        .status-card {
+            background: white; border-radius: 20px; border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08); margin-top: -60px;
+            padding: 40px; min-height: 400px;
+        }
+
+        .app-item {
+            border: 1px solid #f0f0f0; border-radius: 16px; padding: 20px;
+            margin-bottom: 15px; transition: 0.3s; background: #fff;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px;
+        }
+        .app-item:hover { transform: translateY(-3px); box-shadow: 0 5px 20px rgba(76, 11, 206, 0.08); border-color: #e0d4fc; }
+        
+        .company-logo-small {
+            width: 55px; height: 55px; border-radius: 12px; object-fit: contain;
+            background: #f8f9fa; padding: 5px; border: 1px solid #eee;
+        }
+
+        .badge-status { padding: 8px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+        .st-pending { background-color: #fff8e1; color: #f57c00; border: 1px solid #ffe0b2; }
+        .st-accepted { background-color: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+        .st-rejected { background-color: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark absolute-top pt-4" style="background-color: #2a0575;">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">Volun<span class="text-warning">Seek!</span></a>
+            <a href="/" class="btn btn-outline-light btn-sm rounded-pill px-3 border-2 fw-bold">Kembali ke Home</a>
+        </div>
+    </nav>
+
+    <div class="header-bg">
+        <div class="container">
+            <h2 class="fw-bold mb-2 display-6">Lacak Status Lamaran</h2>
+            {% if email_input %}
+                <p class="opacity-75">Halo, <strong>{{ email_input }}</strong>! Berikut riwayat lamaranmu.</p>
+            {% else %}
+                <p class="opacity-75">Kamu belum memiliki riwayat lamaran yang aktif.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="status-card">
+                    
+                    {% if email_input %}
+                        <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                            <h5 class="fw-bold mb-0">Daftar Lamaran</h5>
+                            <div>
+                                <span class="badge bg-light text-dark border me-2">{{ lamaran|length }} Lamaran</span>
+                                <a href="/reset_session" class="btn btn-link text-danger p-0 small text-decoration-none fw-bold" style="font-size: 0.8rem;">Ganti Akun/Email</a>
+                            </div>
+                        </div>
+                        
+                        {% if lamaran %}
+                            {% for item in lamaran %}
+                            <div class="app-item">
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="https://ui-avatars.com/api/?name={{ item.lowongan.organisasi }}&background=random" class="company-logo-small">
+                                    <div>
+                                        <h6 class="fw-bold mb-1 text-dark">{{ item.lowongan.judul }}</h6>
+                                        <div class="text-muted small">
+                                            {{ item.lowongan.organisasi }} <i class="bi bi-dot"></i> {{ item.lowongan.posisi }}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    {% if item.status == 'Diterima' %}
+                                        <span class="badge-status st-accepted"><i class="bi bi-check-circle-fill"></i> Lolos Seleksi</span>
+                                    {% elif item.status == 'Ditolak' %}
+                                        <span class="badge-status st-rejected"><i class="bi bi-x-circle-fill"></i> Tidak Lolos</span>
+                                    {% else %}
+                                        <span class="badge-status st-pending"><i class="bi bi-hourglass-split"></i> Menunggu Review</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="text-center py-5">
+                                <img src="https://cdni.iconscout.com/illustration/premium/thumb/empty-state-2130362-1800926.png" width="120" opacity="0.6">
+                                <p class="text-muted mt-3 fw-bold">Belum ada lamaran ditemukan.</p>
+                                <a href="/" class="btn btn-outline-primary rounded-pill px-4">Cari Lowongan Dulu Yuk!</a>
+                            </div>
+                        {% endif %}
+
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="bi bi-folder2-open fs-1 text-muted d-block mb-3"></i>
+                            <h5 class="fw-bold">Belum ada riwayat</h5>
+                            <p class="text-muted mb-4">Kamu harus melamar pekerjaan dulu agar statusnya muncul di sini.</p>
+                            <a href="/" class="btn btn-primary rounded-pill px-5 py-2 fw-bold" style="background-color: var(--dealls-purple); border:none;">Mulai Cari Lowongan</a>
+                        </div>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

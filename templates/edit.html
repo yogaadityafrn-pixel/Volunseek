@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Lowongan - VolunSeek</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-warning text-white p-4 border-bottom-0">
+                        <h4 class="fw-bold mb-0">✏️ Edit Lowongan</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="/edit/{{ lowongan.id }}" method="POST">
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Judul Kegiatan</label>
+                                <input type="text" name="judul" class="form-control" value="{{ lowongan.judul }}" required>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Nama Organisasi</label>
+                                    <input type="text" name="organisasi" class="form-control" value="{{ lowongan.organisasi }}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Posisi Relawan</label>
+                                    <input type="text" name="posisi" class="form-control" value="{{ lowongan.posisi }}" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Lokasi</label>
+                                    <input type="text" name="lokasi" class="form-control" value="{{ lowongan.lokasi }}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Kategori</label>
+                                    <select name="kategori" class="form-select">
+                                        <option value="Lingkungan" {% if lowongan.kategori == 'Lingkungan' %}selected{% endif %}>Lingkungan</option>
+                                        <option value="Kesehatan" {% if lowongan.kategori == 'Kesehatan' %}selected{% endif %}>Kesehatan</option>
+                                        <option value="Pendidikan" {% if lowongan.kategori == 'Pendidikan' %}selected{% endif %}>Pendidikan</option>
+                                        <option value="Bencana" {% if lowongan.kategori == 'Bencana' %}selected{% endif %}>Tanggap Bencana</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Deskripsi Lengkap</label>
+                                <textarea name="deskripsi" class="form-control" rows="5">{{ lowongan.deskripsi }}</textarea>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-warning text-white fw-bold">Simpan Perubahan</button>
+                                <a href="/" class="btn btn-outline-secondary">Batal</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

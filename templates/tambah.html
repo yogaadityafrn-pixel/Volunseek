@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasang Lowongan Baru - VolunSeek</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { background-color: #f4f6f8; font-family: 'Inter', sans-serif; padding-bottom: 50px; }
+
+        .navbar-custom { background-color: #2a0575; padding: 15px 0; margin-bottom: 40px; }
+        
+        .form-card {
+            background: white; border-radius: 16px; border: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05); overflow: hidden;
+        }
+        .card-header-custom {
+            background: linear-gradient(135deg, #4c0bce 0%, #2a0575 100%);
+            padding: 30px; color: white;
+        }
+        
+        .form-label { font-weight: 600; font-size: 0.9rem; color: #444; margin-bottom: 8px; }
+        .form-control, .form-select {
+            border-radius: 10px; padding: 12px; border: 1px solid #e0e0e0;
+            background-color: #fdfdfd; transition: 0.3s;
+        }
+        .form-control:focus {
+            border-color: #4c0bce; box-shadow: 0 0 0 3px rgba(76, 11, 206, 0.1);
+        }
+        
+        .btn-submit {
+            background-color: #4c0bce; color: white; font-weight: 700;
+            border-radius: 50px; padding: 12px 40px; border: none; transition: 0.3s;
+        }
+        .btn-submit:hover { background-color: #3b06a3; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-white" href="/">
+                Volun<span class="text-warning">Seek!</span> <span class="fs-6 opacity-75 fw-normal">| Recruiter Dashboard</span>
+            </a>
+            <a href="/recruiter" class="btn btn-outline-light btn-sm rounded-pill px-3">Batal & Kembali</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <form action="/tambah" method="POST">
+                    <div class="form-card">
+                        
+                        <div class="card-header-custom">
+                            <h3 class="fw-bold mb-1">✨ Buat Lowongan Baru</h3>
+                            <p class="mb-0 opacity-75">Isi detail kegiatan untuk menarik relawan terbaik.</p>
+                        </div>
+
+                        <div class="card-body p-4 p-md-5">
+                            
+                            <h6 class="fw-bold text-primary mb-3 text-uppercase small ls-1">Informasi Dasar</h6>
+                            <div class="mb-4">
+                                <label class="form-label">Judul Kegiatan</label>
+                                <input type="text" name="judul" class="form-control" placeholder="Contoh: Open Recruitment Relawan Mengajar Batch 5" required>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">Nama Organisasi</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white"><i class="bi bi-building"></i></span>
+                                        <input type="text" name="organisasi" class="form-control border-start-0" placeholder="Nama organisasimu" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">Posisi Relawan</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white"><i class="bi bi-person-badge"></i></span>
+                                        <input type="text" name="posisi" class="form-control border-start-0" placeholder="Cth: Staff Event / Mentor" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="my-4 opacity-25">
+
+                            <h6 class="fw-bold text-primary mb-3 text-uppercase small ls-1">Detail Lokasi & Kategori</h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">Lokasi Penempatan</label>
+                                    <select name="lokasi" class="form-select">
+                                        <option value="" disabled selected>Pilih Lokasi...</option>
+                                        <option value="Jakarta">Jakarta</option>
+                                        <option value="Bandung">Bandung</option>
+                                        <option value="Surabaya">Surabaya</option>
+                                        <option value="Yogyakarta">Yogyakarta</option>
+                                        <option value="Remote / Online">Remote / Online</option>
+                                        <option value="Luar Pulau Jawa">Luar Pulau Jawa</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">Kategori Kegiatan</label>
+                                    <select name="kategori" class="form-select">
+                                        <option value="Pendidikan">Pendidikan</option>
+                                        <option value="Lingkungan">Lingkungan</option>
+                                        <option value="Kesehatan">Kesehatan</option>
+                                        <option value="Sosial">Sosial & Kemanusiaan</option>
+                                        <option value="Event">Event / Acara</option>
+                                        <option value="Teknologi">Teknologi</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Deskripsi Lengkap</label>
+                                <textarea name="deskripsi" class="form-control" rows="6" placeholder="Jelaskan tanggung jawab, kualifikasi, dan benefit yang didapat relawan..." required></textarea>
+                                <div class="form-text text-end">Min. 50 karakter agar informatif.</div>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-3 pt-3 border-top">
+                                <a href="/recruiter" class="btn btn-light rounded-pill px-4 fw-bold">Batal</a>
+                                <button type="submit" class="btn btn-submit"> Terbitkan Lowongan</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

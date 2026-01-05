@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VolunSeek - Platform Volunteer #1 Indonesia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --dealls-purple: #4c0bce; 
+            --dealls-dark: #2a0575;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .navbar-custom { background-color: var(--dealls-dark); padding: 15px 0; }
+        .nav-link { color: rgba(255,255,255,0.8) !important; font-weight: 500; margin-right: 20px; transition: 0.3s; }
+        .nav-link:hover { color: white !important; }
+        .btn-yellow { background-color: #ffd700; color: #000; font-weight: 700; border-radius: 50px; padding: 8px 24px; border: none; }
+        .btn-yellow:hover { background-color: #ffca2c; }
+        .navbar-toggler { border: none; padding: 0; }
+        .navbar-toggler:focus { box-shadow: none; }
+
+        .hero-section {
+            background: linear-gradient(180deg, var(--dealls-dark) 0%, var(--dealls-purple) 100%);
+            padding: 60px 0 100px 0; color: white; text-align: center;
+            border-bottom-left-radius: 50px; border-bottom-right-radius: 50px; margin-bottom: 40px;
+        }
+
+        .search-box {
+            background: white; padding: 8px; border-radius: 50px; display: flex; align-items: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15); border: 4px solid rgba(255,255,255,0.2);
+        }
+        .search-input { border: none; outline: none; width: 100%; padding: 12px 20px; font-size: 1rem; border-radius: 50px; }
+        .btn-search { background-color: var(--dealls-purple); color: white; border-radius: 50px; padding: 12px 30px; font-weight: 700; border: none; transition: 0.3s; }
+        .btn-search:hover { background-color: #3b06a3; }
+
+        .quick-filter-btn {
+            background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);
+            padding: 10px 20px; border-radius: 50px; font-weight: 500; font-size: 0.9rem;
+            display: flex; align-items: center; gap: 8px; text-decoration: none; transition: 0.3s; backdrop-filter: blur(5px);
+        }
+        .quick-filter-btn:hover { background: white; color: var(--dealls-purple); transform: translateY(-3px); }
+
+        .partner-logo { height: 35px; filter: grayscale(100%) opacity(0.5); transition: 0.3s; margin: 0 15px; }
+        .partner-logo:hover { filter: grayscale(0%) opacity(1); }
+
+        .cat-tag { padding: 10px 20px; border-radius: 12px; font-weight: 600; font-size: 0.9rem; color: white; text-decoration: none; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .cat-tag:hover { transform: translateY(-3px); opacity: 0.9; }
+        .tag-purple { background: linear-gradient(45deg, #652371, #652371); }
+        .tag-brown { background: linear-gradient(45deg, #5a2d1d, #5a2d1d); }
+        .tag-green { background: linear-gradient(45deg, #1b5d1f, #1b5d1f); }
+        .tag-blue { background: linear-gradient(45deg, #045393, #045393); }
+        .tag-red { background: linear-gradient(45deg, #ef5350, #d32f2f); }
+        .tag-orange { background: linear-gradient(45deg, #ffa726, #f57c00); }
+        .tag-teal { background: linear-gradient(45deg, #26a69a, #00897b); }
+        .tag-navy { background: linear-gradient(45deg, #4f24a5, #3949ab); }
+        .tag-pink { background: linear-gradient(45deg, #cb2db6, #b51bc0); }
+
+        .job-card {
+            background: white; border-radius: 16px; border: 1px solid #eee; padding: 24px; height: 100%;
+            transition: 0.3s; position: relative; display: flex; flex-direction: column;
+        }
+        .job-card:hover { border-color: var(--dealls-purple); box-shadow: 0 10px 30px rgba(76, 11, 206, 0.08); transform: translateY(-5px); }
+        .company-logo { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .job-title { font-size: 1.15rem; font-weight: 700; color: #222; margin-bottom: 4px; line-height: 1.4; }
+        .company-name { font-size: 0.95rem; color: #666; font-weight: 500; }
+        
+        .cta-box {
+            background: linear-gradient(90deg, #6200ea 0%, #b388ff 100%);
+            border-radius: 20px; padding: 40px; color: white; position: relative; overflow: hidden;
+        }
+        .cta-box::after {
+            content: ""; position: absolute; top: -50px; right: -50px; width: 200px; height: 200px;
+            background: rgba(255,255,255,0.1); border-radius: 50%;
+        }
+        .feature-icon { width: 60px; height: 60px; background: #e0d4fc; color: var(--dealls-purple); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 20px; }
+
+        .footer { background: white; padding: 60px 0 30px 0; margin-top: 80px; border-top: 1px solid #eee; }
+        .footer-title { font-weight: 700; margin-bottom: 20px; font-size: 1.1rem; color: #222; }
+        .footer-link { display: block; color: #666; margin-bottom: 12px; text-decoration: none; font-size: 0.95rem; transition: 0.2s; }
+        .footer-link:hover { color: var(--dealls-purple); padding-left: 5px; }
+    </style>
+</head>
+<body>    
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-white fs-4" href="#">
+                Volun<span class="text-warning">Seek!</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto ms-lg-4 mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#">Cari Lowongan Voluteer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/status">Status Lamaran</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Komunitas</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0 flex-wrap">
+                    {% if mode == 'recruiter' %}
+                        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold">Mode Recruiter</span>
+                        <a href="/tambah" class="text-white text-decoration-none fw-bold small">+ Pasang Loker</a>
+                        <a href="/logout" class="btn btn-outline-light btn-sm rounded-pill px-3">Keluar</a>
+                    {% else %}
+                        <a href="/recruiter" class="text-white text-decoration-none fw-bold small">Untuk Organisasi</a>
+                        <a href="#" class="btn btn-yellow">Masuk / Daftar</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="container">
+            <h1 class="fw-bold mb-3 display-5">Aksi Kecil, <span class="text-warning">Dampak Besar.</span></h1>
+            <p class="lead mb-5 opacity-75">Temukan 1000+ kesempatan volunteer untuk mengembangkan diri<br>dan berkontribusi bagi Indonesia.</p>
+
+            <div class="row justify-content-center mb-4">
+                <div class="col-md-7">
+                    <form action="" method="GET">
+                        <div class="search-box">
+                            <i class="bi bi-search ms-3 text-muted fs-5"></i>
+                            <input type="text" name="q" class="search-input" placeholder="Cari posisi (contoh: Guru, Medis, Event)..." value="{{ request.args.get('q', '') }}">
+                            <button type="submit" class="btn-search">Cari</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="#" class="quick-filter-btn"><i class="bi bi-fire text-warning"></i> Sedang Hangat</a>
+                <a href="#" class="quick-filter-btn"><i class="bi bi-building-check"></i> Organisasi Terverifikasi</a>
+                <a href="#" class="quick-filter-btn"><i class="bi bi-laptop"></i> Remote Friendly</a>
+                <a href="#" class="quick-filter-btn"><i class="bi bi-mortarboard"></i> Kampus Merdeka</a>
+            </div>
+        </div>
+    </div>
+
+  <div class="container mb-5 text-center">
+        <p class="text-muted small fw-bold mb-3 text-uppercase tracking-wide">Dipercaya oleh organisasi terdepan</p>
+        <div class="d-flex justify-content-center flex-wrap align-items-center gap-5">
+            
+            <img src="https://cdn.worldvectorlogo.com/logos/google-1-1.svg" 
+                 class="partner-logo" alt="Google" style="height: 30px;">
+            
+            <img src="https://cdn.worldvectorlogo.com/logos/unicef-2.svg" 
+                 class="partner-logo" alt="UNICEF" style="height: 40px;">
+            
+            <img src="https://cdn.worldvectorlogo.com/logos/greenpeace.svg" 
+                 class="partner-logo" alt="Greenpeace" style="height: 30px;">
+            
+            <img src="https://cdn.worldvectorlogo.com/logos/wwf.svg" 
+                 class="partner-logo" alt="WWF" style="height: 50px;">
+            
+            <img src="https://cdn.worldvectorlogo.com/logos/save-the-children-1.svg" 
+                 class="partner-logo" alt="Save the Children" style="height: 45px;">
+            
+        </div>
+    </div>
+
+    <div class="container py-4">
+        
+        <div class="d-flex justify-content-center flex-wrap gap-2 mb-5">
+            <a href="#" class="cat-tag tag-purple">Semua</a>
+            <a href="#" class="cat-tag tag-brown"><i class="bi bi-heart-fill me-1"></i> Sosial</a>
+            <a href="#" class="cat-tag tag-green"><i class="bi bi-tree-fill me-1"></i> Lingkungan</a>
+            <a href="#" class="cat-tag tag-blue"><i class="bi bi-book-half me-1"></i> Pendidikan</a>
+            <a href="#" class="cat-tag tag-red"><i class="bi bi-hospital-fill me-1"></i> Kesehatan</a>
+            <a href="#" class="cat-tag tag-orange"><i class="bi bi-calendar-event-fill me-1"></i> Event</a>
+            <a href="#" class="cat-tag tag-teal"><i class="bi bi-people-fill me-1"></i> Komunitas</a>
+            <a href="#" class="cat-tag tag-navy"><i class="bi bi-cpu-fill me-1"></i> Tekno</a>
+            <a href="#" class="cat-tag tag-pink"><i class="bi bi-gender-fill me-1"></i> Gender</a>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <h4 class="fw-bold text-dark mb-0">
+                {% if request.args.get('q') %} Hasil Pencarian: "{{ request.args.get('q') }}" {% else %} Lowongan Terbaru {% endif %}
+            </h4>
+            <a href="#" class="text-decoration-none fw-bold" style="color: var(--dealls-purple);">Lihat Semua <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="row g-4">
+            {% for row in lowongan_list %}
+            <div class="col-md-6 col-lg-4">
+                <div class="job-card">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="d-flex gap-3">
+                            <img src="https://ui-avatars.com/api/?name={{ row.organisasi }}&background=random&color=fff&size=128" class="company-logo">
+                            <div>
+                                <a href="/detail/{{ row.id }}" class="text-decoration-none">
+                                    <div class="job-title stretched-link">{{ row.judul }}</div>
+                                </a>
+                                <div class="company-name">{{ row.organisasi }} <i class="bi bi-patch-check-fill text-primary small"></i></div>
+                            </div>
+                        </div>
+                        <i class="bi bi-bookmark bookmark-icon fs-5 text-muted"></i>
+                    </div>
+
+                    <div class="mt-auto">
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <span class="badge bg-light text-secondary border fw-normal px-2 py-2"><i class="bi bi-geo-alt me-1"></i> {{ row.lokasi }}</span>
+                            <span class="badge bg-light text-secondary border fw-normal px-2 py-2"><i class="bi bi-tag me-1"></i> {{ row.kategori }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                            <small class="text-muted"><i class="bi bi-clock"></i> 5 menit lalu</small>
+                            {% if mode == 'recruiter' %}
+                                <div style="z-index: 2; position: relative;">
+                                    <a href="/edit/{{ row.id }}" class="btn btn-warning btn-sm fw-bold px-3 rounded-pill text-white">Edit</a>
+                                    <a href="/hapus/{{ row.id }}" class="btn btn-outline-danger btn-sm fw-bold px-3 rounded-pill" onclick="return confirm('Hapus?')">Hapus</a>
+                                </div>
+                            {% else %}
+                                <span class="fw-bold small" style="color: var(--dealls-purple);">Lihat Detail</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12 text-center py-5 bg-light rounded-3">
+                <img src="https://cdni.iconscout.com/illustration/premium/thumb/search-result-not-found-2130361-1800925.png" width="150" alt="Empty">
+                <h5 class="mt-3 text-muted fw-bold">Ups, lowongan tidak ditemukan.</h5>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="container mt-5 pt-4">
+        <div class="row text-center mb-5 justify-content-center">
+            <div class="col-12 mb-4"><h3 class="fw-bold">Kenapa VolunSeek?</h3></div>
+            <div class="col-md-4 mb-3">
+                <div class="p-4 h-100 bg-white border rounded-4 shadow-sm">
+                    <div class="feature-icon mx-auto"><i class="bi bi-shield-check"></i></div>
+                    <h5 class="fw-bold">Terpercaya</h5>
+                    <p class="text-muted small">Semua organisasi telah melalui proses verifikasi ketat demi keamananmu.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="p-4 h-100 bg-white border rounded-4 shadow-sm">
+                    <div class="feature-icon mx-auto"><i class="bi bi-rocket-takeoff"></i></div>
+                    <h5 class="fw-bold">Karir Melesat</h5>
+                    <p class="text-muted small">Dapatkan sertifikat dan pengalaman nyata untuk portofoliomu.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="p-4 h-100 bg-white border rounded-4 shadow-sm">
+                    <div class="feature-icon mx-auto"><i class="bi bi-heart"></i></div>
+                    <h5 class="fw-bold">Dampak Sosial</h5>
+                    <p class="text-muted small">Kontribusimu memberikan dampak nyata bagi masyarakat dan lingkungan.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-box d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+                <h2 class="fw-bold mb-1">Butuh Relawan Hebat?</h2>
+                <p class="mb-0 opacity-75">Pasang lowongan di VolunSeek dan temukan talenta terbaik dalam hitungan menit.</p>
+            </div>
+            {% if mode == 'recruiter' %}
+                <a href="/tambah" class="btn btn-light rounded-pill px-4 py-3 fw-bold text-primary shadow">Pasang Lowongan Gratis</a>
+            {% else %}
+                <a href="/recruiter" class="btn btn-light rounded-pill px-4 py-3 fw-bold text-primary shadow">Daftar sebagai Organisasi</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="fw-bold text-primary mb-3">Volun<span class="text-warning">Seek!</span></h4>
+                    <p class="text-secondary small lh-lg">
+                        VolunSeek adalah platform nomor #1 di Indonesia yang menghubungkan calon relawan dengan organisasi sosial yang terpercaya. Mari berdampak bersama!
+                    </p>
+                    <div class="d-flex gap-2 mt-3">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" width="130" style="cursor: pointer;">
+                        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" width="130" style="cursor: pointer;">
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2 offset-lg-1">
+                    <div class="footer-title">Kategori Populer</div>
+                    <a href="#" class="footer-link">Lingkungan Hidup</a>
+                    <a href="#" class="footer-link">Pendidikan Anak</a>
+                    <a href="#" class="footer-link">Kesehatan Mental</a>
+                    <a href="#" class="footer-link">Tanggap Bencana</a>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">Organisasi</div>
+                    <a href="#" class="footer-link">Daftar Partner</a>
+                    <a href="#" class="footer-link">Panduan Rekrutmen</a>
+                    <a href="#" class="footer-link">Success Stories</a>
+                    <a href="#" class="footer-link">Kontak Support</a>
+                </div>
+                <div class="col-lg-3">
+                    <div class="footer-title">Tetap Terhubung</div>
+                    <p class="text-muted small mb-3">Ikuti media sosial kami untuk info terbaru.</p>
+                    <div class="d-flex gap-3 fs-5 text-secondary">
+                        <a href="#" class="text-secondary"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-secondary"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-secondary"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="text-secondary"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5 pt-4 border-top text-muted small">
+                &copy; 2025 VolunSeek Indonesia Yoga Company
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

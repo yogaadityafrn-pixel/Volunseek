@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ lowongan.judul }} - Detail</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', sans-serif; }
+        
+        .header-bg {
+            background: linear-gradient(135deg, #4c0bce 0%, #2a0575 100%);
+            height: 280px; width: 100%; position: absolute; top: 0; left: 0; z-index: -1;
+        }
+        .detail-card {
+            background: white; border-radius: 20px; border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08); margin-top: 80px; overflow: hidden;
+        }
+        .org-logo-large {
+            width: 100px; height: 100px; background: white; padding: 8px;
+            border-radius: 16px; object-fit: contain; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .btn-apply {
+            background-color: #6200ea; color: white; font-weight: 700;
+            border-radius: 50px; padding: 14px 30px; font-size: 1.1rem;
+            transition: 0.3s; border: none; box-shadow: 0 4px 15px rgba(98, 0, 234, 0.2);
+        }
+        .btn-apply:hover {
+            background-color: #5000cc; transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(98, 0, 234, 0.4);
+        }
+        .benefit-item {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+            padding: 10px; background: #fff; border: 1px solid #eee;
+            border-radius: 50px; font-size: 0.9rem; color: #555;
+        }
+        .benefit-icon {
+            width: 30px; height: 30px; background: #f3e5f5; color: #7b1fa2;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        }
+        
+        /* STATUS BADGES */
+        .badge-pending { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .badge-accepted { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .badge-rejected { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        /* MODAL CSS */
+        .modal-content-dealls { border-radius: 20px; border: none; overflow: hidden; }
+        .modal-header-dealls { background: linear-gradient(135deg, #4c0bce 0%, #2a0575 100%); padding: 30px 20px 60px 20px; text-align: center; color: white; border-bottom: none; position: relative; }
+        .company-badge-container { margin-top: -50px; text-align: center; margin-bottom: 30px; position: relative; z-index: 10; }
+        .company-badge { background: white; width: 90px; height: 90px; border-radius: 20px; padding: 5px; object-fit: contain; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .btn-close-white { filter: invert(1) grayscale(100%) brightness(200%); position: absolute; right: 20px; top: 20px; }
+        .form-control-dealls, .form-select-dealls { border-radius: 10px; padding: 12px; border: 1px solid #e0e0e0; background-color: #fcfcfc; font-size: 0.95rem; }
+        .btn-submit-dealls { background-color: #6200ea; color: white; border: none; border-radius: 50px; padding: 12px; font-weight: 700; width: 100%; transition: 0.3s; }
+        .btn-submit-dealls:hover { background-color: #5000cc; }
+    </style>
+</head>
+<body>
+
+    <div class="header-bg"></div>
+
+    <nav class="navbar navbar-dark pt-4 mb-3">
+        <div class="container">
+            <a href="{{ url_for('recruiter_view') if mode == 'recruiter' else url_for('user_view') }}" class="btn btn-outline-light rounded-pill px-4 fw-bold border-2">
+                <i class="bi bi-arrow-left"></i> Kembali
+            </a>
+            <span class="text-white fw-bold fs-5">Detail Lowongan</span>
+        </div>
+    </nav>
+
+    <div class="container mb-5">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible fade show rounded-4 shadow-sm mb-4" role="alert">
+                <i class="bi bi-info-circle-fill me-2"></i> {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card detail-card p-4 p-md-5">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="d-flex align-items-center gap-4 mb-4">
+                                <img src="https://ui-avatars.com/api/?name={{ lowongan.organisasi }}&size=128&background=random" class="org-logo-large">
+                                <div>
+                                    <h2 class="fw-bold mb-1">{{ lowongan.judul }}</h2>
+                                    <h5 class="text-secondary mb-2">{{ lowongan.posisi }} di <span class="text-primary fw-bold">{{ lowongan.organisasi }}</span></h5>
+                                    
+                                    <div class="d-flex gap-2 mt-3">
+                                        <button class="btn btn-sm btn-outline-secondary rounded-pill px-3"><i class="bi bi-share-fill me-1"></i> Bagikan</button>
+                                        <button class="btn btn-sm btn-outline-success rounded-pill px-3"><i class="bi bi-whatsapp"></i> WA</button>
+                                        <button class="btn btn-sm btn-outline-primary rounded-pill px-3"><i class="bi bi-linkedin"></i> LinkedIn</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr class="my-4 opacity-25">
+                            <h5 class="fw-bold mb-3">Deskripsi Pekerjaan</h5>
+                            <p class="text-secondary" style="white-space: pre-line; line-height: 1.8;">{{ lowongan.deskripsi }}</p>
+                            
+                            <div class="mt-5 d-none d-md-block">
+                                {% if mode == 'user' %}
+                                    <button type="button" class="btn btn-apply px-5" data-bs-toggle="modal" data-bs-target="#applyModal">
+                                        Lamar Sekarang
+                                    </button>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mt-4 mt-md-0">
+                            <div class="p-4 bg-light rounded-4 h-100">
+                                <h6 class="fw-bold mb-3">Benefit & Info</h6>
+                                <div class="benefit-item"><div class="benefit-icon"><i class="bi bi-tag-fill"></i></div><span>{{ lowongan.kategori }}</span></div>
+                                <div class="benefit-item"><div class="benefit-icon"><i class="bi bi-cash-stack"></i></div><span>Paid / Unpaid</span></div>
+                                <div class="benefit-item"><div class="benefit-icon"><i class="bi bi-award-fill"></i></div><span>Sertifikat</span></div>
+
+                                {% if mode == 'recruiter' %}
+                                    <div class="mt-4 pt-3 border-top">
+                                        <div class="d-grid gap-2 mb-4">
+                                            <a href="/edit/{{ lowongan.id }}" class="btn btn-warning fw-bold text-white rounded-pill">Edit Data</a>
+                                            <a href="/hapus/{{ lowongan.id }}" class="btn btn-outline-danger fw-bold rounded-pill" onclick="return confirm('Hapus?')">Hapus Data</a>
+                                        </div>
+
+                                        <h6 class="fw-bold">Pelamar ({{ lowongan.pendaftar|length }})</h6>
+                                        <div class="list-group mt-2">
+                                            {% for p in lowongan.pendaftar %}
+                                                <div class="list-group-item p-3 border-0 shadow-sm mb-2 rounded-3">
+                                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                                        <span class="fw-bold text-dark">{{ p.nama }}</span>
+                                                        {% if p.status == 'Diterima' %}
+                                                            <span class="badge badge-accepted rounded-pill px-2">Lolos ✅</span>
+                                                        {% elif p.status == 'Ditolak' %}
+                                                            <span class="badge badge-rejected rounded-pill px-2">Ditolak ❌</span>
+                                                        {% else %}
+                                                            <span class="badge badge-pending rounded-pill px-2">Pending ⏳</span>
+                                                        {% endif %}
+                                                    </div>
+                                                    
+                                                    <div class="d-flex justify-content-between align-items-center mt-2">
+                                                        <a href="/static/uploads/{{ p.cv_file }}" target="_blank" class="text-decoration-none small fw-bold">Lihat CV</a>
+                                                        
+                                                        {% if p.status == 'Pending' %}
+                                                        <div class="btn-group">
+                                                            <a href="/update_status/{{ p.id }}/Diterima" class="btn btn-sm btn-success" title="Terima"><i class="bi bi-check-lg"></i></a>
+                                                            <a href="/update_status/{{ p.id }}/Ditolak" class="btn btn-sm btn-danger" title="Tolak"><i class="bi bi-x-lg"></i></a>
+                                                        </div>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                            {% else %}
+                                                <div class="text-muted small text-center py-3">Belum ada pelamar masuk.</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-block d-md-none mt-4 text-center">
+                        {% if mode == 'user' %}
+                            <button type="button" class="btn btn-apply w-100" data-bs-toggle="modal" data-bs-target="#applyModal">
+                                Lamar Sekarang
+                            </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="applyModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-dealls">
+                <div class="modal-header modal-header-dealls">
+                    <h5 class="modal-title fw-bold w-100 text-center" style="margin-top: -10px;">Lamar Posisi Ini</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                
+                <div class="company-badge-container">
+                    <img src="https://ui-avatars.com/api/?name={{ lowongan.organisasi }}&background=fff&color=000&size=128" class="company-badge">
+                    <div class="mt-2 fw-bold text-dark fs-5">{{ lowongan.organisasi }}</div>
+                    <div class="text-muted small">{{ lowongan.judul }}</div>
+                </div>
+
+                <div class="modal-body p-4 pt-0">
+                    <p class="text-muted small fw-bold mb-4 text-center text-uppercase ls-1">Formulir Pendaftaran</p>
+                    <form action="/apply/{{ lowongan.id }}" method="POST" enctype="multipart/form-data">
+                        <div class="mb-3"><label class="form-label fw-bold small">Nama Lengkap</label><input type="text" name="nama" class="form-control form-control-dealls" required></div>
+                        <div class="mb-3"><label class="form-label fw-bold small">Nomor WhatsApp</label><input type="text" name="whatsapp" class="form-control form-control-dealls" required></div>
+                        <div class="mb-3"><label class="form-label fw-bold small">Email</label><input type="email" name="email" class="form-control form-control-dealls" required></div>
+                        <div class="mb-3"><label class="form-label fw-bold small">Lokasi</label><input type="text" name="lokasi" class="form-control form-control-dealls" required></div>
+                        <div class="row"><div class="col-6 mb-3"><label class="form-label fw-bold small">Pendidikan</label><input type="text" name="pendidikan" class="form-control form-control-dealls" required></div><div class="col-6 mb-3"><label class="form-label fw-bold small">Jurusan</label><input type="text" name="jurusan" class="form-control form-control-dealls" required></div></div>
+                        <div class="mb-3"><label class="form-label fw-bold small">Pengalaman</label><select name="pengalaman" class="form-select form-select-dealls"><option value="Freshgraduate">Freshgraduate</option><option value="1-3 Tahun">1-3 Tahun</option><option value="> 3 Tahun">> 3 Tahun</option></select></div>
+                        <div class="mb-4"><label class="form-label fw-bold small">CV (PDF)</label><input type="file" name="cv" class="form-control form-control-dealls" accept=".pdf" required></div>
+                        <button type="submit" class="btn-submit-dealls">Kirim Lamaran</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
